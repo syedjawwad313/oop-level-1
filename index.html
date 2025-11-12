@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Bouncing Ball Simulation</h1>
+    <div class="controls">
+        <label for="speedSlider">Speed Multiplier: <span id="speedValue">1</span></label>
+        <input type="range" id="speedSlider" min="0" max="100" step="1" value="1">
+        <br>
+        <label for="gravitySlider">Gravity: <span id="gravityValue">0</span></label>
+        <input type="range" id="gravitySlider" min="0" max="100" step="1" value="0">
+        <br>
+        <label for="velocityXSlider">Initial Velocity X: <span id="velocityXValue">0</span></label>
+        <input type="range" id="velocityXSlider" min="-100" max="100" step="1" value="0">
+        <br>
+        <label for="velocityYSlider">Initial Velocity Y: <span id="velocityYValue">0</span></label>
+        <input type="range" id="velocityYSlider" min="-100" max="100" step="1" value="0">
+    </div>
+    <p>Click on the canvas to add a new ball. Use the buttons below to interact.</p>
+    <canvas id="canvas"></canvas>
+    <p id="ballCount">Balls: 0</p>
+    <button id="resetBtn">Reset Balls</button>
+    <button id="addMovingBallBtn">Add Moving Ball</button>
+    <div id="gameOver" style="display: none;">
+        <h2>Game Over!</h2>
+        <p>You reached the maximum of 100 balls.</p>
+        <button id="playAgainBtn">Play Again</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
