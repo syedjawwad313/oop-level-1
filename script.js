@@ -62,9 +62,6 @@ class Ball {
     }
 
     update(canvas) {
-        // Apply gravity
-        this.velocityY += gravity;
-
         // Apply speed multiplier
         this.x += this.velocityX * speedMultiplier;
         this.y += this.velocityY * speedMultiplier;
@@ -183,7 +180,6 @@ const maxBalls = 100;
 
 // Control variables
 let speedMultiplier = 1;
-let gravity = 0;
 let initialVelocityX = 0;
 let initialVelocityY = 0;
 
@@ -197,9 +193,17 @@ function getRandomColor() {
     return color;
 }
 
+// Function to get responsive radius
+function getRadius() {
+    const isMobile = window.innerWidth < 768;
+    const baseRadius = isMobile ? 5 : 10;
+    const variation = isMobile ? 10 : 20;
+    return Math.random() * variation + baseRadius;
+}
+
 // Create initial balls
 for (let i = 0; i < 15; i++) {
-    const radius = Math.random() * 20 + 10;
+    const radius = getRadius();
     const x = Math.random() * (canvas.width - 2 * radius) + radius;
     const y = Math.random() * (canvas.height - 2 * radius) + radius;
     const color = getRandomColor();
@@ -219,7 +223,7 @@ canvas.addEventListener('click', (event) => {
     const rect = canvas.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    const radius = Math.random() * 20 + 10;
+    const radius = getRadius();
     const color = getRandomColor();
     const velocityX = initialVelocityX || (Math.random() - 0.5) * 4;
     const velocityY = initialVelocityY || (Math.random() - 0.5) * 4;
@@ -228,9 +232,11 @@ canvas.addEventListener('click', (event) => {
 
 // Reset balls button
 document.getElementById('resetBtn').addEventListener('click', () => {
+    gameOver = false;
+    gameOverElement.style.display = 'none';
     balls = [];
     for (let i = 0; i < 15; i++) {
-        const radius = Math.random() * 20 + 10;
+        const radius = getRadius();
         const x = Math.random() * (canvas.width - 2 * radius) + radius;
         const y = Math.random() * (canvas.height - 2 * radius) + radius;
         const color = getRandomColor();
@@ -248,7 +254,7 @@ document.getElementById('addMovingBallBtn').addEventListener('click', () => {
         gameOverElement.style.display = 'flex';
         return;
     }
-    const radius = Math.random() * 20 + 10;
+    const radius = getRadius();
     const x = Math.random() * (canvas.width - 2 * radius) + radius;
     const y = Math.random() * (canvas.height - 2 * radius) + radius;
     const color = getRandomColor();
@@ -286,7 +292,7 @@ playAgainBtn.addEventListener('click', () => {
     gameOverElement.style.display = 'none';
     balls = [];
     for (let i = 0; i < 15; i++) {
-        const radius = Math.random() * 20 + 10;
+        const radius = getRadius();
         const x = Math.random() * (canvas.width - 2 * radius) + radius;
         const y = Math.random() * (canvas.height - 2 * radius) + radius;
         const color = getRandomColor();
@@ -302,10 +308,7 @@ document.getElementById('speedSlider').addEventListener('input', (e) => {
     document.getElementById('speedValue').textContent = speedMultiplier;
 });
 
-document.getElementById('gravitySlider').addEventListener('input', (e) => {
-    gravity = parseFloat(e.target.value);
-    document.getElementById('gravityValue').textContent = gravity;
-});
+
 
 document.getElementById('velocityXSlider').addEventListener('input', (e) => {
     initialVelocityX = parseFloat(e.target.value);
